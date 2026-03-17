@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aurafarming.controller.ReportingController">
+    <top>
+        <HBox spacing="8" styleClass="topbar">
+            <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+            <Label text="📑 Reporting (Preview Before Export)" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="User" onAction="#onGoUser"/>
+            <Button text="Yield" onAction="#onGoYield"/>
+            <Button text="Market" onAction="#onGoMarket"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="8" styleClass="scene-body">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            <Label fx:id="roleLabel" styleClass="hint"/>
+            <HBox spacing="8">
+                <Button text="Refresh Preview" onAction="#onPreview"/>
+                <Button text="Export Report" onAction="#onExport" styleClass="primary-btn"/>
+            </HBox>
+            <TextArea fx:id="previewArea" editable="false" VBox.vgrow="ALWAYS"/>
+            <Label fx:id="exportStatus" styleClass="hint" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>

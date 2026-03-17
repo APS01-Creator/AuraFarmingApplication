@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aurafarming.controller.MarketPricesController">
+    <top>
+        <HBox spacing="8" styleClass="topbar">
+            <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+            <Label text="💹 Market Prices + Analytics" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Crop Plan" onAction="#onGoCropPlan"/>
+            <Button text="Reports" onAction="#onGoReports"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="10" styleClass="scene-body">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            <HBox spacing="8">
+                <ComboBox fx:id="districtCombo" promptText="District" prefWidth="170"/>
+                <ComboBox fx:id="cropCombo" promptText="Crop" prefWidth="150"/>
+                <DatePicker fx:id="datePicker"/>
+                <TextField fx:id="priceField" promptText="Price/Quintal" prefWidth="140"/>
+                <Button text="Save" onAction="#onSavePrice" styleClass="primary-btn"/>
+            </HBox>
+            <Label fx:id="statusLabel" styleClass="hint"/>
+            <SplitPane dividerPositions="0.45,0.8" VBox.vgrow="ALWAYS">
+                <TableView fx:id="priceTable">
+                    <columns>
+                        <TableColumn fx:id="colDistrict" text="District" prefWidth="110"/>
+                        <TableColumn fx:id="colCrop" text="Crop" prefWidth="110"/>
+                        <TableColumn fx:id="colDate" text="Date" prefWidth="120"/>
+                        <TableColumn fx:id="colPrice" text="Price" prefWidth="120"/>
+                    </columns>
+                </TableView>
+                <PieChart fx:id="cropPieChart" title="Crop Distribution"/>
+                <BarChart fx:id="districtBarChart" title="Avg Price by District">
+                    <xAxis><CategoryAxis label="District"/></xAxis>
+                    <yAxis><NumberAxis label="Avg Price"/></yAxis>
+                </BarChart>
+            </SplitPane>
+        </VBox>
+    </center>
+</BorderPane>

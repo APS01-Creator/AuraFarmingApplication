@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aurafarming.controller.RegistrationController">
+    <top>
+        <HBox spacing="8" styleClass="topbar">
+            <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+            <Label text="🧾 Farmer Registration" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back" onAction="#onBackLanding"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="10" styleClass="scene-body">
+            <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+            <Label text="Use dropdowns for constrained inputs and simple text fields for free-form entries." styleClass="hint"/>
+            <TextField fx:id="fullNameField" promptText="Full Name"/>
+            <TextField fx:id="phoneField" promptText="Phone (10-15 digits)"/>
+            <ComboBox fx:id="districtCombo" promptText="District"/>
+            <TextArea fx:id="addressArea" promptText="Address" prefRowCount="3"/>
+            <Button text="Register Farmer" onAction="#onRegister" styleClass="primary-btn"/>
+            <Label fx:id="statusLabel" styleClass="hint" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>

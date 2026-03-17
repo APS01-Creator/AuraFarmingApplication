@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aurafarming.controller.CropPlanningController">
+    <top>
+        <HBox spacing="8" styleClass="topbar">
+            <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+            <Label text="🌱 Crop Planning (Farmer Default Landing)" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Yield" onAction="#onGoYieldLogging"/>
+            <Button text="Market" onAction="#onGoMarket"/>
+            <Button text="Reports" onAction="#onGoReports"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="10" styleClass="scene-body">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            <HBox spacing="8">
+                <TextField fx:id="farmerIdField" promptText="Farmer ID" prefWidth="170"/>
+                <ComboBox fx:id="cropCombo" promptText="Crop" prefWidth="160"/>
+                <ComboBox fx:id="seasonCombo" promptText="Season Month" prefWidth="260"/>
+                <TextField fx:id="estimatedYieldField" promptText="Estimated Yield (kg)" prefWidth="170"/>
+                <Button text="Create Plan" onAction="#onCreatePlan" styleClass="primary-btn"/>
+            </HBox>
+            <Label fx:id="advisoryLabel" styleClass="hint" wrapText="true"/>
+            <TableView fx:id="plansTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colPlanId" text="Plan ID" prefWidth="180"/>
+                    <TableColumn fx:id="colFarmerId" text="Farmer" prefWidth="180"/>
+                    <TableColumn fx:id="colCrop" text="Crop" prefWidth="140"/>
+                    <TableColumn fx:id="colSeason" text="Nepali Season [English]" prefWidth="300"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

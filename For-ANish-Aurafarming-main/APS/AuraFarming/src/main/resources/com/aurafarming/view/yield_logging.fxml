@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aurafarming.controller.YieldLoggingController">
+    <top>
+        <HBox spacing="8" styleClass="topbar">
+            <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+            <Label text="📈 Yield Logging (Officer Default Landing)" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Crop Plan" onAction="#onGoCropPlan"/>
+            <Button text="User Mgmt" onAction="#onGoUserManagement"/>
+            <Button text="Reports" onAction="#onGoReports"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="10" styleClass="scene-body">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            <HBox spacing="8">
+                <TextField fx:id="farmerIdField" promptText="Farmer ID"/>
+                <TextField fx:id="cropPlanIdField" promptText="Crop Plan ID"/>
+                <TextField fx:id="actualYieldField" promptText="Actual Yield (kg)"/>
+                <Button text="Log Yield" onAction="#onLogYield" styleClass="primary-btn"/>
+            </HBox>
+            <Label fx:id="statusLabel" styleClass="hint"/>
+            <TableView fx:id="logTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colLogId" text="Log ID" prefWidth="180"/>
+                    <TableColumn fx:id="colFarmerId" text="Farmer" prefWidth="160"/>
+                    <TableColumn fx:id="colPlanId" text="Plan" prefWidth="200"/>
+                    <TableColumn fx:id="colYield" text="Yield (kg)" prefWidth="140"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

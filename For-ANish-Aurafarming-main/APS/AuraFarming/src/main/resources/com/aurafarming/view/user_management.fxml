@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aurafarming.controller.UserManagementController">
+    <top>
+        <HBox spacing="8" styleClass="topbar">
+            <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+            <Label text="👑 Admin User Management" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Registration" onAction="#onGoRegistration"/>
+            <Button text="Reports" onAction="#onGoReports"/>
+            <Button text="Logout" onAction="#onLogout"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="10" styleClass="scene-body">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            <HBox spacing="10">
+                <TextField fx:id="usernameField" promptText="New Username"/>
+                <PasswordField fx:id="passwordField" promptText="Password"/>
+                <ComboBox fx:id="roleCombo" promptText="Role" prefWidth="150"/>
+                <Button text="Create User" onAction="#onCreateUser" styleClass="primary-btn"/>
+            </HBox>
+            <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colUsername" text="Username" prefWidth="220"/>
+                    <TableColumn fx:id="colRole" text="Role" prefWidth="160"/>
+                </columns>
+            </TableView>
+            <Label fx:id="statusLabel" styleClass="hint"/>
+        </VBox>
+    </center>
+</BorderPane>

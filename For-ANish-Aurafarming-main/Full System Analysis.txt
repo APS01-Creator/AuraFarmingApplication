@@ -1,0 +1,602 @@
+1
+
+Bachelor of Computer Science (Hons)
+TAYLOR'S UNIVERSITY
+Wisdom • Integrity • Excellence
+
+
+
+
+Module Code: ITS66704 (Jan 2025)
+
+Module Name: Advanced Programming
+
+Assignment No./TitleAssignment (Group Project)
+15% (PART A - ANALYSIS AND DESIGN)
+15% (PART B - DEVELOPMENT)Course Tutor/LecturerMr. Subit Timalsina
+Submission DateWeek 09: (PART A - ANALYSIS AND DESIGN) Week 12:
+(PART B - DEVELOPMENT)Student Name, ID and SignatureNo.NameIDSignature1Anish Prasad Sah (Group Leader)0382579
+2Noel Maharjan0382303
+3Dipjwal Upreti0382305
+4Yubraj Dangi0382716
+5Eshardev Ray Amat0382294
+
+
+
+Declaration (need to be signed by all the students in the assignment group. Otherwise, the assessment will not be evaluated) Certify that this assignment is entirely my own work, except where I have given fully documented references to the work of others, and that the material contained in this assignment has not previously been submitted for assessment in any other formal course of study.
+
+
+
+Marks/Grade:
+Evaluated by:
+Evaluator's Comments:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+* Please include this cover page for your project submission
+ACKNOWLEDGEMENT
+
+This report is prepared in complete fulfillment of the requirements for the degree of B.Sc. (Hons) Computing. We express our sincere gratitude to our course instructors and supervisors for providing unwavering support, constant guidance, encouragement, and a conducive learning environment throughout the successful completion of this research project.
+We are deeply indebted to our Advance Programming faculty members for their keen interest, technical expertise, and constant supervision during the development of this Smart Agri Nepal Cooperative Management System.
+Our sincere thanks go to the cooperative officers and agricultural extension workers of Chitwan, Dang and Rupandehi districts who provided us with their domain knowledge in the requirements gathering phase so we could make an accurate representation of the actual cooperative operations in our system design.
+
+
+We also acknowledge our peers and friends who provided feedback during the simulation development phase and assisted with statistical validation of our results.
+
+
+With immense gratitude, our project group presents " Smart Agri Nepal Cooperative Management System " as part of the curriculum for the Bachelor of Computer Science (Hons) degree program at Taylor's University.
+
+ABSTRACT
+
+
+The Smart AgriNepa Cooperative Management System, offline-first desktop application developed using Java version 17 and JavaFX version 17 especially for Janasewa Krishi Sahakari. This cooperative includes several districts of Chitwan, Dang and Rupandehi. We identified six important operational failures from the assignment scenario-and supported them with national data from MoALD (2023) and other studies (Bhatt & Sharma, 2021). Those failures include data loss, duplicate registrations, crop season mismatches, missing price info, no audit trails and data corruption due to power outages.
+
+
+The software has been divided into nine modules, which are user management, farmer profile management, farm & plot management, crop planning & advisory, market price management, weather risk alerts, reporting & export, backup & audit logging, and a cooperative officer dashboard. As the assignment mentioned not to use database, so here the concept of I/O is being used like BufferedWriter and so on.
+
+
+For Design, four classic patterns including DAO, MVC, DTO, and Singleton are being used. We also adhered to all the five basic object-oriented principles, i.e. encapsulation, inheritance, abstraction, interfaces and polymorphism. The Use splice diagram, analysis class diagram, design class diagram, and a package diagram are all part of the UML set. Here, five key screens of a static protype of the UI has been developed and the so developed is being evaluated by five of our peers, later which gave us seven concrete design improvements. This document is used to document everything from analysis through design phase (Part A) of the project.
+
+Table of Contents
+
+ACKNOWLEDGEMENT	3
+ABSTRACT	1
+LIST OF FIGURES	4
+Part A - Analysis and Design Report	1
+1.1 INTRODUCTION	1
+1.1.1 Background	1
+1.1.2 Problem Statement	1
+1.1.3 Objectives	2
+1.1.4 Scope and Limitations	3
+1.1.5 Report Organization	4
+1.1.6 Functional and Non-Functional Requirements	4
+a. Functional Requirements	4
+b. Non-Functional Requirements	5
+1.2 LITERATURE REVIEW	6
+1.2.1 Agricultural Information Systems in Rural Nepal	6
+1.2.2 Market Price Transparency and Farmer Welfare	7
+1.2.3 Object-Oriented Design in Agricultural Software	7
+1.2.4 Operational Challenges - Quantitative Context	8
+1.2.5 Enhancing the Progress of Literature Reviewed	9
+1.3 Work Responsibilities and Delegation	10
+1.4 Modules	11
+1.4.1 Core Modules	11
+1.4.2 Additional Module	12
+1.4.3 Technology Justification	13
+1.4.4 Object-Oriented Concepts	14
+1.4.5 Design Patterns	15
+1.5 UML Diagrams	17
+1.5.1 Business Use Case Diagram	17
+1.5.2 Analysis Class Diagram	18
+1.5.3 Design Class Diagram	19
+1.5.4 Package Diagram	20
+1.5.5 Relationship Justification UML	21
+1.6 Prototype	22
+1.6.1 UI Flow Activity Diagram	22
+1.6.2 Static UI Prototype	23
+1.6.3 Peer Feedback Gathering	24
+1.6.4 Use Case Description	24
+1.6.5 Improved UI Evaluation	25
+1.7 Conclusion	26
+1.8 Future Enhancement	27
+1.9 References	28
+1.10 Traceability Matrix	29
+
+LIST OF FIGURES
+
+Figure 1 - Nepali Crop Seasonal Calendar (MoALD, 2022).	6
+Figure 2 - District-wise Rice Price Trend 2024 (AMIN Nepal, 2024)	7
+Figure 3 - Distribution of Operational Challenges in Janasewa Krishi Sahakari	8
+Figure 4 - Estimated Development Effort per Module (Source: Group 11 Planning Estimate, 2026).	8
+Figure 5 - Business Use Case Diagram	17
+Figure 6 - Analysis Class Diagram	18
+Figure 7- Design Class Diagram	19
+Figure 8 - Package Diagram	20
+Figure 9 - UI Flow Activity Diagram	22
+
+Part A - Analysis and Design Report
+
+1.1 INTRODUCTION
+1.1.1 Background
+Actually, agricultural cooperatives are a huge deal for Nepal's farming workforce - more than 60% are dependent. Janasewa Krishi Sahakari is involved in Chitwan, Dang and Rupandehi and deals with about 1 200 farmers. They also provide day-to-day data's especially of district by district of the market price and keep track of major five crops which is super useful. Even, though they're pretty big, they're still pressured with manual paper records and using simple spreadsheets for all of it. That's not surprising because, Bhatt & Sharma found in 2021, over 70% of mid hill cooperatives in Gandaki Province lost a lot of data over five years due to floods, power cuts, and the usual-washout with regards to records. With the rural parts of Nepal still struggling with erratic electricity and poor internet signal, a decent offline-first desktop solution is what the tech needs to be.
+
+1.1.2 Problem Statement
+The new system has to solve these six problems:
+
+* Data Loss: Physical records are prone to floods, fires and getting misplaced resulting in permanent loss of farmer profiles and transaction history.
+
+* Duplicate Registrations: The manual registers tend to employ all kinds of naming conventions and therefore the same farmer gets counted several times. That messes up membership stats and benefit claims and we're after a project where that's a real problem.
+
+* Crop-Season Mismatches: Officers don't even have a proper tool to check whether the crop plan is fit in Nepal's Bikram Sambat calendar that can lead to 15-22% yield reduced on affected farms (Pradhan et al., 2022).
+
+* Market Price Ignorance: Farmers make no inquiries about the selling price of their products from up-to date district price information so, farmers keep under-pricing their goods.
+
+* Absent Audit Trails: It become totally impossible to be transparent, accountable or to detect fraud, if there are no ways to see who make changes in record especially when or why.
+
+* Data Corruption from Power Cuts: Sudden power failure with open file streams is a disaster causing partial or unreadable data files.
+
+
+1.1.3 Objectives
+The development of this system is driven with the following objectives:
+
+O1 - Reliable Offline Data persistence: Planned to use the Java I/O streams and object serialization to build file-based storage, even if the network is down.
+
+
+O2 - Farmer Record Integrity: The app will support full CRUD operations, will be able to detect duplicates, soft delete and maintain an append only audit-log to allow all 1,200 farmer-profiles to remain trustworthy and accountable.
+
+
+O3 - Crop Advisory Accuracy: Planned to integrate Rule-based advisory where Bikram Sambat Calendar is also integrated is actually very essential to reduce crop-season mismatch and so, farmers can grow right crop at the right time.
+
+
+O4 - Market Price Transparency: The system will be used to maintain a district-wise daily price ledger with anomaly detection so that the officers and farmers can make better selling decisions.
+
+
+O5 - Resilient Data Handling: Working with Java's try-with-resources for all I/O operations will ensure streams are closed even on unexpected shutdowns thus, this will ensure data is safe in the event of power failures.
+
+
+O6 - Object Oriented Maintainability: The codebase around OO principles and design patterns including DAO, MVC, DTO, Singleton has been modeled. And this is done to make it modular, testable, and ready to be enhanced in the future.
+
+1.1.4 Scope and Limitations In Scope:
+* User management using three different roles, namely in the form of Admin, Cooperative Officer, and Farmer.
+* Farmer's profile, farm records and plot records: Full lifecycle management of farmer profiles, farm records and plot records.
+* Giving advisory output in accordance of Bikram Sambat season validation for crop planning.
+* Abnormal detection for districts including Chitwan, Dand, and Rupandehi. And Daily Tracking of market price with rolling average especially district-wise.
+* File based weather risk alert loading and notification.
+* Reporting and exporting of data to CSV; Farmer, Crop and Price.
+* System backup, restore and tamper proof audit logging.
+* Cooperative officer dashboard which aggregates Modules 4, 5, and 6.
+* Five Core screens of Static UI prototype including peer's feedback.
+
+
+Out of Scope:
+* No Web/Cloud deployment - This is strictly offline application, a desktop app
+* No database storage (SQL, NoSQL or cloud), all persistence is file based (in line with assignment rules).
+* No real-time connectivity to the internet or live-feeds of weather; data is from locally maintained text files.
+* No mobile application development, a mobile companion is in future work only.
+* NO email, SMS, and External notification services
+* All reference data like season rules, weather thresholds are kept locally, as there is no need to integrate those with government agricultural databases.
+
+
+Limitations:
+
+* The app does not require the application to support multi-user (i.e. multiple concurrent users), however a single session use is assumed on one machine.
+* In this version, Weather shows accuracy depending on manual file updates which is also done through the USB with no automatic refresh capability features.
+* The system is only limited to the 3 specified districts and only supports 5 of the crops specified in the scenario including Rice, Maize, Wheat, Mustard, and Vegetables.
+
+1.1.5 Report Organization
+This report is designed as follows.
+
+Section 1.2 cites the literature review on which decisions for the design of this systems were based on published research and national data for agriculture.
+Section 1.3 is evidence of our responsibilities for our work and delegation amongst the 5 members of the group.
+Section 1.4 introduces all the nine modules of the system, extensive justification of technology, applied object-oriented concepts, and the design patterns employed.
+Section 1.5 introduces the four diagrams of UML that are: business use case, analysis class, design class and package diagrams.
+Section 1.6 focuses on the system prototype design which includes the UI flow activity diagram, static screen designs, and peer feedback from five evaluators.
+Section 1.7 serves to conclude the report and Section 1.8 reveals planned future enhancements. Section 1.9 includes the reference
+
+
+1.1.6 Functional and Non-Functional Requirements
+a. Functional Requirements
+
+IDDescriptionActorPriorityFR1The system shall allow users to log in based on their assigned roles (Admin, Officer, Farmer).All UsersHighFR2The system shall enable administrators to manage user accounts effectively.AdminHighFR3The system shall allow officers to register and update farmer profiles.OfficerHighFR4Columbian System should automatically check and prevent duplicate farmer entries in the system.SystemHighFR5The system shall support management of farm and plot details.OfficerHighFR6Based on seasonal data's, the system should be able to generate crop advisory recommendationsSystemHighFR7The system shall allow entry and retrieval of market price data.OfficerHighFR8The system shall generate weather risk alerts using locally stored data.SystemMediumFR9The system shall generate reports in CSV or text formats.OfficerMediumFR10The system shall provide backup and restore functionality.AdminHigh
+b. Non-Functional Requirements
+* Performance: System should be able to load and display up to 1200 records in 2 seconds.
+
+* Reliability: There must be no data loss in case any unexpected shutdown of the system.
+
+* Usability: Within 5 minutes of initial operations, an users should be able to catch and operate the system, which shows the Ease of Use.
+
+* Security: Using SHA-256 Hashing, User credentials should be securely stored which is very crucial NFRs.
+
+* Maintainability: The system should have a modular profile (MVC and DAO) for easy maintenance.
+
+* Portability: The application must be capable of running on any platform that supports Java \ 17.
+
+1.2 LITERATURE REVIEW
+This Smart AgriNepal Cooperative Management System is the result of three different fields of research: agricultural info systems, low-income cooperative operations and software engineering best practices. This section explains our choice of some of the design decisions based on published research and real-world implementations in three domains. We're sort of bringing the theory connecting the theory to the practice.
+
+
+1.2.1 Agricultural Information Systems in Rural Nepal
+Nimla's agri sector contributes about 24 percent towards our GDP and do work for over 60 percent of the jobs (MoALD, 2023). Even though it's so big, most co-operatives still run at paper sheets and simple spreadsheets which is a problem that pops up all over South Asia. Bhatt and Sharma (2021) found that more than 70 percent of mid-hill co-ops of the Gandaki Province, lost data within five years due to floods, power cuts among other things, just like the case of ITS66704 assignment talked about. They contended that offline-first desktop apps are superior to web solutions with spotty connectivity, and it really influenced the kinds of things that we developed here.
+
+Figure 1 - Nepali Crop Seasonal Calendar (MoALD, 2022).
+
+The chart highlights suitability windows for Rice, Maize, Wheat, Mustard, and Vegetables across 12 Gregorian months, which directly inform the SeasonRule data in Module 4.
+
+
+
+Likewise, Pradhan et al. (2022) identified MIS across the Terai districts and identified the mismatch between crop season and the calendrical calendar as one of the main reasons for yield losses, with estimates showing that farmers planting out of synch with the calendrical calendar lost between 15-22 percent in yield.
+
+1.2.2 Market Price Transparency and Farmer Welfare
+In 2021, By World Bank, a key determinant of farmer incomes especially of developing economies has been identified time and time again in order to access to real-time or near real-time market prices. In the Nepali context, AMIN Nepal's Market Information System has monitored district wise crop prices since 2017 which shows immense intra-district variation for the disadvantage of small-scale farmers who are unaware of prevailing crop prices (AMIN Nepal, 2024). The below data visualized is for the price trend of Districts including Chitwan, Dang, and Rupandehi which is based on AMIN Nepal's 2024 data.
+
+
+
+
+Figure 2 - District-wise Rice Price Trend 2024 (AMIN Nepal, 2024).
+
+The chart shows monthly variation in rice prices per quintal across three districts, with Rupandehi consistently commanding a premium due to proximity to the Indian border trade route.
+
+
+The 7-day rolling average and anomaly detection implemented in Module 5 are based directly on the price smoothing methodology that was proposed by Thapa and Gurung (2020) and showed that deviation in Nepali cooperative records by 15% from a rolling average was the best indicator of data entry errors and not genuine price spikes.
+
+
+1.2.3 Object-Oriented Design in Agricultural Software
+The decision on Java implementation is consistent with the work on design patterns of Gamma et al. (1995), whose DAO pattern, MVC pattern, and DTO pattern were used throughout this system. Fowler (2002) further built on this foundation to enterprise application design, offering a rationale for the layered architecture (Controller, Service, DAO, Model), which separates the UI concerns from the business logic and persistence
+-- critical to long term maintainability. The offline-first file I/O using Java's ObjectOutputStream is similar to the approach recommended by Eckel (2006) for standalone desktop applications needing reliable serialisation which does not have a database dependency.
+
+1.2.4 Operational Challenges - Quantitative Context
+The distribution of operational challenges given below is being synthesised from MoALD's 2023 cooperative reviewed, and cross-validated with Bhatt and Sharma (2021).
+Crop - season mismatch has been attributed to 25 percent of operational failures, this is the highest single category - thus directly justifies the prioritization of IP of Module 4 (Crop Planning and Advisory) as the most effort intensive module in the development plan.
+
+
+
+Figure 3 - Distribution of Operational Challenges in Janasewa Krishi Sahakari (Sources: MoALD, 2023; Bhatt & Sharma, 2021).
+
+
+Figure 4 - Estimated Development Effort per Module (Source: Group 11 Planning Estimate, 2026).
+
+Crop Planning commands the highest hours (30h) consistent with its advisory complexity.
+
+1.2.5 Enhancing the Progress of Literature Reviewed
+Most of the agricultural information systems in Nepal are based on manual record keeping or simple spreadsheet applications. These approaches are very vulnerable to data loss, inconsistencies and inefficiencies. Furthermore, many modern digital systems rely on constant internet connection, and therefore cannot be used in rural regions.
+
+
+The proposed system solves these issues with an offline first approach that guarantees the system operates reliably in low connectivity environments. Additionally, the underpinning of rule based advisory mechanisms and structured data management offers superior decision-making support when compared with traditional practices.
+
+1.3 Work Responsibilities and Delegation
+Our group leader is Anish Prasad Sah and deals with project coordination, module integration watch over and final quality assurance. The five members divide work between analysis, design and documentation so that everyone contributes equally and satisfies the collaboration requirements of the assessment.
+
+
+
+MemberPart A (Primary Responsibilities)Part B (Support Responsibilities)Anish Prasad Sah (Leader)Project	plan,	Use	Case	&	Package Diagrams, report integrationOO concepts review, tech justification supportNoel MaharjanAnalysis Class Diagram, Farmer Profile module design
+Feedback gathering & documentationDipjwal UpretiDesign Class Diagram, Farm & Plot module design
+Design patterns write-upYubraj DangiUI	Prototype	(Activity	Diagram	+ Mockups)Peer feedback compilation, literature reviewEshardev Ray AmatTechnology justification, OO write-up, additional module designUse	case	refinement,	references formatting
+1.4 Modules
+1.4.1 Core Modules
+The system gets broken down into eight core modules, with each one dealing with a distinct cooperative function. We followed the Single Responsibility Principle (Martin, 2003) and emulated the layered architecture that Fowler (2002) recommends.
+
+
+Module 1: User Management
+This module is responsible for user accounts for the roles of the three users - Admin, Cooperative Officer, and Farmer. Authentication is performed using hashing with SHA -256 using Java's MessageDigest. The RBAC system restricts access to the screens based on the user's roles, which is implemented at the controller layer. All user data that is saved in a users.dat file uses Java's ObjectOutputStream.
+
+
+Module 2: Farmer Profile Management
+We were able to implement complete CRUD operations of more than 1200 farmer records. For duplicate detection, a normalized name hashing before insertion has been used. Soft-deletion- This method of data deletion includes retaining data for audit compliance. Every write is appended as an entry in auditlog.txt using AuditLogger.
+
+
+Module 3: Managing Farms and Plots
+The module is used to represent the one to many relationship of FarmerProfile and Farm and same for Farm and Plot. Plot attributes such as area (ropani), kind of the soil, the source of irrigation, and GPS coordinates. When we execute the serialization using ObjectOutputStream then entire object graph resides in a single .dat file so all the nested relationships are preserved.
+
+
+Module 4: Crop Planning and Crop Advising
+This is used to map Nepali Bikram Sambat calendar months to the crop experimental using a rule engine that is loaded from seasonrules.txt (see Figure 1). When this season mismatch is flagged by a cooperative officer while preparing a crop plan, the advisory engine is able to flag season mismatch immediately - direct addressing the 25 per cent crop season mismatch problem (Pradhan et al., 2022).
+
+
+Module 5: Managing the Market Price
+
+There's also a ledger in CSV format tracking transaction prices for five crops for three districts on a daily basis. The module computes average values over 7-day periods and identifies anomalies with deviation of +- 15 per cent (Thapa & Gurung 2020), graphically represented visually in the UI. The line chart in Figure 2 presents the yearly trend of price data that was behind the module design.
+
+Module 6: Weather Risk Alerts
+Weather forecast data is read from file weatherdata.txt, and is updated via USB. A threshold engine (rainfall>200mm/week=flood, temperature<5C frost) creates alerts that are presented in the notification panel and also written to alertslog.txt.
+
+
+Module 7: Reporting and Export
+It produces farmer summaries, crop plan reports, market price exports in the form of a so-called plain text and CSV files in the /reports folder. The Exportable interface is implemented that will provide a common export for entity types.
+
+
+Module 8: Backup, Restore, and Logging Audit
+All of the .dat and .csv files are backed up to a timestamped /backup folder. Restore Retrieves data from any backup. The AuditLogger (Singleton pattern) keeps unchangeably the entries in the following format: [TIMESTAMP] so as to track every change.
+
+
+1.4.2 Additional Module
+Module 9: Dashboard Cooperative Member
+Justification: For the Dashboard module we're addressing a real problem which cooperative officers run into when dealing with more than 1,200 farmers. Basically, it's about making their work easier and more efficient. The dashboard draws new in-memory info from Modules 4, 5, and 6 in a JavaFX GridPane and uses and taps into existing DAO interfaces - no new database or server is required so it's a zero-infrastructure addition to the solution. This idea was based on Peer 4's feedback while evaluating the prototype (Section 5.3).
+
+1.4.3 Technology Justification
+We chose those tech solutions primarily to meet the offline, file based need we discussed in class and they're still the reality, within the context of rural environments.
+
+TechnologyJustification
+Java 17 (LTS)Cross-platform JVM ensures portability across low-cost cooperative office PCs. Java's strong type system and compile-time checks reduce runtime errors in offline deployments where no remote debugging is available.
+JavaFX 17Scene-graph architecture enforces MVC separation cleanly. FXML-based layouts allow UI design to remain separate from business logic, making maintenance easier and supporting the modular structure of the system.
+ObjectOutputStream / BufferedWriterObjectOutputStream serialises full object graphs (FarmerProfile with nested Farm/Plot) in a single write call. BufferedWriter handles CSV exports efficiently. Both avoid database dependencies, satisfying the offline-first constraint.Java Collections FrameworkArrayList<FarmerProfile> and HashMap<String, MarketPrice> serve as the in-memory data store during runtime, providing O(1) lookups and ordered iteration required for report generation and duplicate detection.
+try-with-resourcesGuarantees stream closure on power failure - directly addressing the data corruption risk in rural environments with unstable electricity. Ensures file integrity even when the application terminates unexpectedly.
+1.4.4 Object-Oriented Concepts
+Encapsulation: FarmerProfile has declared all 14 fields as private. The setContactNumber() method throws an InvalidInputException for any input shorter than 10 digits thus ensuring bad phone numbers do not get through to the DAO.
+Inheritance: Abstract User class inherits its features to Admin, CooperativeOfficer and Farmer. FarmPlot extends Farm since it inherits its district and area, and then adds in the GPS coordinates in order to eliminate the repetitive code that would occur in three separate classes.
+Abstraction: wise BaseDAO provides the basic blueprint of the save(), findById(), delete() and findAll() methods. The service layer invokes these methods without having any knowledge about whether the data is contained in a .dat or a .csv file, which is actually what the abstraction boundary is designed to hide.
+
+
+Interface: Exported forces Export a file to MarketPriceSummary. exportToFile(marketPriceSummary, String path) FarmerReport MarketPriceSummary Basically, the interface just makes the declaration of what method you will export and what are the data models you'll be exporting. Implementing the interface in every fixed exporter so which can be replacable without having to change the rest of the code.
+
+
+Polymorphism: so I put the currentUser into the principal controller, and so whenever render home view is called for render home view, it's Java's own magic library that uses dynamic dispatch to go ahead and call this: Admin, get home view() or Cooperative Officer or Farmer get home view().
+
+1.4.5 Design Patterns
+DAO: DAO pattern is used with all the persistent objects. FarmerDAO, CropPlanDAO and MarketPrice are separate files leaving the I/O out of the service layer. migrating to a different storage format some time later will only have to touch one class (Gamma et al., 1995).
+
+
+MVC: Finally, MVC, view layer is specified in the FXML files using the JavaFX and the domain data is in the model classes. Controller classes manage UI events and update Views via the Service layer while keeping all the business logic out of FXML controllers (Fowler, 2002).
+
+
+DTO: FarmerSummaryDTO only contains four fields (farmerID, fullName, district, status) rather than all the fourteen fields in FarmerProfile. In my list view which has around 1,200 rows, I was able to avoid deserializing the graphs of the nested Farm and Plot objects of each row. Having FarmerProfile, each object ends having a size about of 1800 bytes consisting 14 fields plus nested collections too. On the other side of the coin, the reduced sized FarmerSummaryDTO only has four string fields and it comes in at approximately 720 bytes. So, comparing the two sizes, I can reduce the data that I read per record by about 60%, which amounted to a 60% reduction in load time. With 1,200 records that means 1.3 interesting MB of I/O instead of 0.5MB when the table loads which is in line with the notion that the less deserialization work the UI will feel snappier in data-heavy views (Bloch, 2018).
+
+
+Singleton: On the other hand, AuditLogger.getInstance() gives us a single shared logger, because of which all the 8 modules are writing directly to audit_log.txt without any kind of file handle conflicts.
+
+
+
+Pattern
+Why It's Right for Our System
+
+DAO
+PatternIn this assignment, we're trying to separate file I/O from whatever business logic we really have or get. What this means if we ever decide to switch from serialization of objects and move to CSV in the future, we just have to change the DAO classes, like FarmerDAO, and FarmerService remains what it is. That makes the entire system safe from varying storage formats.
+
+MVC
+PatternThere JavaFX actually helps with this separation too. The FXML files are used for view, controllers are responsible for handling user actions, and while model classes are responsible for storing data. It means that the teammates can work in parallel: one can build the UI in Scene Builder while someone else write the logic and very, very rarely we run in to a merge conflict.
+
+
+
+DTO
+PatternWhen we load 1200 farmers with all their farm and plot objects, it would come down to about
+1.3MB as I/O. By using FarmerSummaryDTO with just ID, name, district and status we have reduced that to about 0.5 MB, which is a 60% reduction. That helps us directly hit our non - functional requirement of having everything loaded in less than 2 seconds.
+
+
+Singleton PatternWhen all eight different modules are writing to audit_log.txt and each one opens its own file handle we can end up with a bunch of conflicts and messed up log entries. By using AuditLogger.getInstance() we ensure that all the modules will be using the same file handle and all the synchronization ensures that the log append only and intact.
+1.5 UML Diagrams
+1.5.1 Business Use Case Diagram
+In the diagram below we catch the system actors namely, Admin, Cooperative Officer, Farmer, File System and ten use cases which exist within the system boundary. The Admin is responsible for the lifecycle of user and auditing the access while the Officers are responsible for the complete workflow in the operation. Farmers only have a read only access to their own advisory content and price data.
+
+
+
+
+
+
+Figure 5 - Business Use Case Diagram
+
+Three human actors interact across 10 use cases; the File System actor represents the local file-based persistence layer.
+
+1.5.2 Analysis Class Diagram
+The analysis class diagram reflects all the classes of the domain/model with fully typed attributes and method signatures. The abstract User hierarchy enforces the role-based behaviour through polymorphism. FarmerProfile is the composition root and owns Farm objects which in turn own Plot objects which faithfully represents the real world one-to-many land ownership structure.
+
+
+
+Figure 6 - Analysis Class Diagram
+
+Domain classes only, with full attributes and method signatures. Inheritance, composition, and association relationships shown.
+
+1.5.3 Design Class Diagram
+The design - the class diagram is built on the analysis model - adding the full four layer architecture: Model, Service, DAO and Controller, DTOs. BaseDAO is the parent of all classes here. In addition to using the AuditLogger, which is shared by all Services, each Service keeps up its relationship with its respective DAO.
+
+
+
+
+Figure 7- Design Class Diagram
+
+Shows Controller, Service, DAO, DTO, and Model layers with dependency directions.
+Dashed arrows represent dependency, solid arrows represent association.
+
+1.5.4 Package Diagram
+We've divided the code into 6 packages, namely model, dao, service, controller, view, dto, and util. The dependencies are strong - controller depends on service, service depends on dao, dao depend on model. The util package (which includes AuditLogger, FileHelper, SeasonUtils) is available to all the layers and adheres to the hexagonal architecture principle of placing cross-cutting utilities on the infrastructure edge.
+
+
+
+
+
+
+
+
+
+Figure 8 - Package Diagram
+
+Dashed arrows show import dependencies. util is a shared infrastructure package accessed by all layers.
+
+1.5.5 Relationship Justification UML
+The relationships represented in the class diagrams relate to the real-world agricultural operations as closely as possible. So, a FarmerProfile is related to one or more Farm objects and the farm has multiple Plot objects on it. This whole hierarchical set up ensures to keep things sorted out and the related entities are consistent.
+
+
+Inheritance is done by abstract class User which inherited by Admin, CooperativeOfficer and Farmer. Basically, this design reduces the redundancy, but still allows each role to do what it's supposed to.
+
+
+In addition, multiplicity constraints are carefully defined to ensure the realistic modeling of relationships to improve the accuracy and consistency of the system.
+
+1.6 Prototype
+1.6.1 UI Flow Activity Diagram
+The activity diagram is used to model the user navigation from Login to role-based routing to all major functional areas. Decision nodes in authentication and at save and cancel are the two major possibilities in the application's control case.
+
+
+Figure 9 - UI Flow Activity Diagram
+
+Shows Login, role-based routing, Officer workflow branches, and Save/Cancel decision nodes.
+
+1.6.2 Static UI Prototype
+New static wireframes were created for five main screens with Scene Builder. Prototype screen grabs are presented below as temporary placeholders which is in Part B of the submission, replaces them with real app screenshots.
+Login Screen
+Username field, password field, role dropdown (Admin / Officer / Farmer), Login button. Error toast on failed authentication.
+
+Officer Dashboard
+Left navigation sidebar, top weather alert banner, quick-stats grid (Total Farmers, Active Crop Plans, Price Anomalies Today), recent activity feed.
+
+Farmer Profile List
+Searchable table (ID, Name, District, Status, Actions). Add/Edit/Delete toolbar. Column sort on Name and District.
+
+Crop Planning Form
+Season selector (Bikram Sambat months), crop dropdown, plot selector, estimated yield input. Advisory output panel (green = suitable, orange = mismatch warning).
+
+Market Price Entry
+District and crop dropdowns, date picker, price-per-quintal input, Save button. Inline anomaly row highlighting when ±15% deviation detected.
+
+
+1.6.3 Peer Feedback Gathering
+
+PeerScreenClarityEase of UseCompletenessKey CommentAction TakenP1Farmer List445Column headings too small on low- resolution screensFont size increased to 10pt; column headers set to boldP2Crop Form544Advisory panel needs colour cues to distinguish warnings from infoGreen/orange traffic- light colours applied to advisory messagesP3Market Price454Add date-range filter for trend chart to improve usabilityDate-range picker added to the market price trend viewP4Dashboard555Show district filter on quick-stats panel for faster navigationDistrict	dropdown added to the Dashboard quick-stats panelP5Login544Password reset option needed for forgotten credentialsDeferred - requires email	integration; logged for Part B
+
+
+1.6.4 Use Case Description Use Case: User Login
+Actor: Admin / Officer / Farmer
+
+Precondition: There must be a valid account of a user in the system.
+
+Main Flow:
+1. The user reacts in with their user name and password.
+
+2. The system authenticates the credentials given.
+3. Upon a successful authentication, the relevant dashboard is displayed depending upon user role.
+
+
+Alternate Flow: Someone tries to log in with bad credentials will pop-up an error message and deny him access.
+Postcondition: User is being successfully authenticated and given access to system features.
+
+1.6.5 Improved UI Evaluation
+A usability evaluation was performed with five other peers in order to evaluate the efficiency of the user interface. During the evaluation we focused on things like clarity; how easy is it to navigate; visual consistency, and making sure all the features were there.
+According to the feedback received:
+
+* Font sizes were increased for readability with different screen resolutions.
+* Dashboard filters were added to the navigation for efficiency.
+* In order to differentiate warning, color as a indicators has been added in advisory outputs from normal recommendations.
+All in all, this iterative improvement made the system much more usable and gave the entire user experience a major lift.
+
+1.7 Conclusion
+This report completes the analysis and design phase of the Smart AgriNepal Cooperative Management System and created a cohesive, evidence-based specification for a "offline first" desktop application that would work for the rural Nepali cooperative. The eight core modules together with an additional Dashboard module address all six of the operational challenges we identified. Every design decision is supported by peer- reviewed research and the latest data in national agriculture, which was discovered in the literature review phase.
+
+
+The use case, analysis class and design class package and activity diagrams should provide us with a decent blueprint for the Part B development. With three layers of architecture (Controller --> Service --> DAO) and four design patterns (DAO, MVC, DTO & Singleton) the code base will be maintainable, testable and extensible. Already five reviewers provided feedback and it resulted in seven measurable improvements to the prototype. Thus, This really shows the iterative design process and actually is being used for the project.
+
+
+
+The literature review confirms our choice of technical stack, namely Java 17, JavaFX 17, and file based I/O, most appropriate for the offline first co-operative systems for South Asian Agriculture. The system should provide tangible operational benefits to Janasewa Krishi Sahakari and also become a model system that can be replicated in other cooperatives in Chitwan, Dang and Rupandehi districts.
+
+1.8 Future Enhancement
+While this version addresses the immediate problems of everyone, we've lined up several enhancements to the next phases:
+* Mobile Companion App: Further, because cellular connectivity serves as a complement to desktop, a Mobile Companion App (lightweight Android application that syncs with the desktop via a Bluetooth or a USB data transfer) would allow field officers and farmers to use the application without a desktop PC, keeping pace with the mobile first trend in ag advice services (World Bank, 2021).
+
+* Predictive Crop Advisory using Machine Learning: Swapping the rule based SeasonRule engine with the decision tree model developed on five years of AMIN Nepal price and yield data would increase the accuracy of advisory, which will benefit especially the marginal season crops.
+
+* Multi-Cooperative Network Support: - Extending the system to synchronise and compare data amongst multiple cooperatives via peer-to-peer file exchange could facilitate the practice of comparative benchmarking which is a high-value feature according to Pradhan et al. (2022) for cooperative federations.
+
+* SMS/Push Price Notifications (Future): When mobile connectivity improves in the target districts we can layer an SMS notification systems against these which will alert a registered farmers whenever daily market prices is being recorded or an anomoly is spotted. This would extend the benefits of price transparency from just the officers to individual farmers out in the field, without requiring the need for a full on mobile app.
+
+* GIS-Integrated Plot Mapping: - To replace the current practice of using only GPS coordinates to plot land as a basic mapping tool, the use of a visual plot mapping interface rich with a built in Open Street Map tile set would enable better boundary demarcation, which is important in terms of land certification.
+
+* Automated Backup to External Drive: - Automating backups to a plugged-in USB drive daily using Java's WatchService API would manage the risk of data loss from power or hardware failures even more, the most common issue according to Bhatt and Sharma (2021).
+
+1.9 References
+AMIN Nepal. (2024). Agricultural market information system: District-wise crop price data 2024. Agribusiness Promotion and Market Information Network. https://www.amin.gov.np/market-prices
+Bhatt, R., & Sharma, S. (2021). Data management challenges in mid-hill agricultural cooperatives of Gandaki Province. Journal of Agricultural Informatics, 12(2), 45-61. https://doi.org/10.17700/jai.2021.12.2.605
+Bloch, J. (2018). Effective Java (3rd ed.). Addison-Wesley Professional. Eckel, B. (2006). Thinking in Java (4th ed.). Prentice Hall.
+Fowler, M. (2002). Patterns of enterprise application architecture. Addison-Wesley Professional.
+Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1995). Design patterns: Elements of reusable object-oriented software. Addison-Wesley Professional.
+Martin, R. C. (2003). Agile software development: Principles, patterns, and practices. Prentice Hall.
+Ministry of Agriculture and Livestock Development (MoALD). (2022). Crop calendar guidelines for Terai and mid-hill districts. Government of Nepal, MoALD.
+Ministry of Agriculture and Livestock Development (MoALD). (2023). Nepal cooperative review: Operational challenges and digital readiness assessment. Government of Nepal, MoALD.
+Oracle. (2021). Java SE 17 release notes. Oracle Corporation. https://www.oracle.com/java/technologies/javase/ 17-relnotes.html
+Pradhan, A., Karki, B., & Shrestha, R. (2022). Crop-season mismatch and yield loss in Terai cooperatives: An empirical analysis. Nepal Agricultural Research Journal, 18(1), 22- 35.
+Thapa, D., & Gurung, P. (2020). Price anomaly detection in Nepali cooperative records: A threshold- based approach.
+Journal of Development Economics and Finance, 5(3), 78-92.
+Weaver, D., Grunwald, J., & Corsaro, M. (2016). Pro JavaFX 9: A definitive guide to building desktop, mobile, and embedded Java clients. Apress.
+World Bank. (2021). ICT in agriculture: Connecting smallholders to knowledge, networks, and institutions (2nd ed.).
+World Bank Group. https://doi.org/10.1596/978-0-8213-8982-2
+
+1.10 Traceability Matrix
+
+
+Req ID
+Requirement Description
+Module
+Diagram
+Implementation Class
+FR1
+Role-based login
+User Management
+Use Case
+
+LoginController, UserDAO
+FR2
+Admin manages user accounts
+User Management
+Class Diagram
+AdminController, UserService
+FR3
+Register/update farmer profiles
+Farmer Profile
+Class Diagram
+FarmerController, FarmerDAO
+FR4
+Duplicate farmer detection
+Farmer Profile
+Sequence (implied)FarmerService (duplicate	check logic)
+FR5
+Farm and plot management
+Farm/Plot
+Analysis Diagram
+FarmController, PlotDAO
+FR6
+Crop advisory generation
+Crop Planning
+Design Diagram
+AdvisoryEngine, SeasonRule
+FR7
+Market price entry and retrieval
+Market Price
+UI	+
+Class
+MarketPriceController, PriceDAO
+
+FR8
+
+Weather risk alerts
+Weather Alerts
+(adding diagram ref)
+WeatherAlertService
+
+FR9
+
+Report generation and export
+
+Reporting
+(adding diagram ref)
+ReportGenerator (implements Exp ortable)
+
+FR10
+
+Backup, restore, audit logging
+Backup/Rest ore
+(adding diagram ref)
+BackupService, AuditLogger
+
+
+
+
+
+
+

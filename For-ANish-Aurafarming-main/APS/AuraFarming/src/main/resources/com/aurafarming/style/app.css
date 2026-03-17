@@ -1,0 +1,52 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: linear-gradient(to bottom right, #eef6f0, #f8f3eb);
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 20, 0.12, 0, 4);
+    -fx-max-width: 440;
+}
+
+.title {
+    -fx-font-size: 28px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #1f4d2e;
+}
+
+.subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #5e6d66;
+}
+
+.hint {
+    -fx-text-fill: #5f6675;
+}
+
+.primary-btn {
+    -fx-background-color: #2f855a;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: 600;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #276749;
+}
+
+.topbar {
+    -fx-background-color: #f1f7f3;
+    -fx-border-color: #dde8e0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: 700;
+}
+
+.scene-body {
+    -fx-background-color: rgba(255,255,255,0.9);
+}
